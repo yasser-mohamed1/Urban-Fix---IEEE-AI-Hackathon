@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/UrbanFix.Application/UrbanFix.Application.csproj" />
+    <Project Path="src/UrbanFix.Domain/UrbanFix.Domain.csproj" />
+    <Project Path="src/UrbanFix.Infrastructure/UrbanFix.Infrastructure.csproj" />
+    <Project Path="src/UrbanFix.Presentation/UrbanFix.Presentation.csproj" />
+  </Folder>
+</Solution>

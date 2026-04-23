@@ -1,0 +1,47 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var isArabic = culture.TwoLetterISOLanguageName == "ar";
+}
+<header class="navbar-top">
+    <button class="navbar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <h1 class="navbar-page-title">@(ViewData["PageTitle"] ?? L["Nav_Dashboard"])</h1>
+
+    <div class="navbar-spacer"></div>
+
+    <div class="navbar-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+            <form method="post" asp-action="SetLanguage" asp-controller="Culture" id="langForm" style="display:flex;">
+                @Html.AntiForgeryToken()
+                <button type="submit" name="culture" value="en" class="lang-btn @(!isArabic ? "active" : "")">EN</button>
+                <button type="submit" name="culture" value="ar-EG" class="lang-btn @(isArabic ? "active" : "")">عربي</button>
+            </form>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="navbar-action-btn theme-toggle" aria-label="Toggle theme">
+            <i class="bi bi-moon"></i>
+        </button>
+
+        <!-- Notifications -->
+        <button class="navbar-action-btn" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="notification-dot"></span>
+        </button>
+
+        <!-- Logout -->
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form asp-action="Logout" asp-controller="Account" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="navbar-action-btn" title="@L["Logout"]" aria-label="@L["Logout"]">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+            </form>
+        }
+    </div>
+</header>

@@ -1,0 +1,10 @@
+/* ============================================
+   UrbanFix — Main CSS Entry Point
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+/* Design system layers — order matters */
+@import 'design-tokens.css';
+@import 'layout.css';
+@import 'components.css';
+@import 'rtl.css';

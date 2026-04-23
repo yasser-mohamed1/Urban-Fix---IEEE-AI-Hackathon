@@ -1,0 +1,45 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var userName = ViewData["UserName"] as string ?? "Technician";
+}
+
+<div class="page-header">
+    <h1 class="page-header-title">@L["Welcome"], @userName 🔧</h1>
+    <p class="page-header-subtitle">Manage your assigned maintenance tasks</p>
+</div>
+
+<div class="grid grid-4 mb-6">
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);"><i class="bi bi-clipboard-check"></i></div>
+        <div class="stat-card-value">@(ViewBag.ActiveAssignments ?? 0)</div>
+        <div class="stat-card-label">Active Assignments</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-warning-light); color: var(--color-warning);"><i class="bi bi-tools"></i></div>
+        <div class="stat-card-value">@(ViewBag.InProgressReports ?? 0)</div>
+        <div class="stat-card-label">@L["InProgressReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="bi bi-check-circle"></i></div>
+        <div class="stat-card-value">@(ViewBag.CompletedReports ?? 0)</div>
+        <div class="stat-card-label">@L["CompletedReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-danger-light); color: var(--color-danger);"><i class="bi bi-exclamation-triangle"></i></div>
+        <div class="stat-card-value">@(ViewBag.Overdue ?? 0)</div>
+        <div class="stat-card-label">Overdue</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">@L["Nav_MyAssignments"]</h2>
+    </div>
+    <div class="card-body">
+        <div class="empty-state">
+            <div class="empty-state-icon"><i class="bi bi-clipboard"></i></div>
+            <h3 class="empty-state-title">No assignments yet</h3>
+            <p class="empty-state-text">When a district manager assigns tasks to you, they'll appear here.</p>
+        </div>
+    </div>
+</div>

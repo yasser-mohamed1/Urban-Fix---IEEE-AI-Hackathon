@@ -1,0 +1,92 @@
+@model UrbanFix.Application.DTOs.Auth.RegisterDto
+@inject IStringLocalizer<SharedResource> L
+
+<div class="auth-card">
+    <div class="auth-brand">
+        <div class="auth-brand-icon">
+            <i class="bi bi-buildings"></i>
+        </div>
+        <h1 class="auth-brand-title">@L["AppName"]</h1>
+        <p class="auth-brand-subtitle">@L["CreateYourAccount"]</p>
+    </div>
+
+    <form asp-action="Register" method="post" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="alert alert-danger" style="display: @(ViewData.ModelState.ErrorCount > 0 ? "flex" : "none")">
+            <i class="bi bi-exclamation-circle"></i>
+            <div></div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="FullName" class="form-label">@L["FullName"]</label>
+            <div class="input-group">
+                <i class="bi bi-person input-group-icon"></i>
+                <input asp-for="FullName" class="form-control" id="reg-fullname" />
+            </div>
+            <span asp-validation-for="FullName" class="form-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email" class="form-label">@L["Email"]</label>
+            <div class="input-group">
+                <i class="bi bi-envelope input-group-icon"></i>
+                <input asp-for="Email" class="form-control" placeholder="name@example.com" autocomplete="email" id="reg-email" />
+            </div>
+            <span asp-validation-for="Email" class="form-error"></span>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label asp-for="Password" class="form-label">@L["Password"]</label>
+                <input asp-for="Password" class="form-control" type="password" id="reg-password" />
+                <span asp-validation-for="Password" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ConfirmPassword" class="form-label">@L["ConfirmPassword"]</label>
+                <input asp-for="ConfirmPassword" class="form-control" type="password" id="reg-confirm-password" />
+                <span asp-validation-for="ConfirmPassword" class="form-error"></span>
+            </div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="form-label">@L["PhoneNumber"]</label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="+20..." id="reg-phone" />
+                <span asp-validation-for="PhoneNumber" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NationalId" class="form-label">@L["NationalId"]</label>
+                <input asp-for="NationalId" class="form-control" id="reg-national-id" />
+                <span asp-validation-for="NationalId" class="form-error"></span>
+            </div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="form-group">
+                <label asp-for="Role" class="form-label">@L["SelectRole"]</label>
+                <select asp-for="Role" class="form-control" id="reg-role">
+                    <option value="Citizen">@L["Role_Citizen"]</option>
+                    <option value="Technician">@L["Role_Technician"]</option>
+                </select>
+                <span asp-validation-for="Role" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DistrictId" class="form-label">@L["SelectDistrict"]</label>
+                <select asp-for="DistrictId" class="form-control" asp-items="@(ViewBag.Districts as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)" id="reg-district">
+                    <option value="">— @L["SelectDistrict"] —</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-4" id="reg-submit">
+            <i class="bi bi-person-plus"></i> @L["CreateAccount"]
+        </button>
+
+        <div class="divider">@L["AlreadyHaveAccount"]</div>
+
+        <a href="@Url.Action("Login", "Account")" class="btn btn-outline btn-block" id="reg-login-link">
+            @L["Login"]
+        </a>
+    </form>
+</div>

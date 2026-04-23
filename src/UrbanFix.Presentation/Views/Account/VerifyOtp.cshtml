@@ -1,0 +1,59 @@
+@model UrbanFix.Application.DTOs.Auth.OtpVerificationDto
+@inject IStringLocalizer<SharedResource> L
+
+<div class="auth-card" style="text-align: center;">
+    <div class="auth-brand">
+        <div class="auth-brand-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+        <h1 class="auth-brand-title">@L["VerifyEmail"]</h1>
+        <p class="auth-brand-subtitle">@L["OtpSentTo"]</p>
+        <p style="font-weight: var(--font-semibold); color: var(--color-primary); margin-top: var(--space-1);">@Model.Email</p>
+    </div>
+
+    @if (ViewData["OtpMessage"] != null)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            <span>@ViewData["OtpMessage"]</span>
+        </div>
+    }
+
+    <div asp-validation-summary="All" class="alert alert-danger" style="display: @(ViewData.ModelState.ErrorCount > 0 ? "flex" : "none"); text-align: start;">
+        <i class="bi bi-exclamation-circle"></i>
+        <div></div>
+    </div>
+
+    <form asp-action="VerifyOtp" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Email" type="hidden" />
+
+        <!-- OTP Individual Inputs -->
+        <div class="otp-inputs">
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 1" />
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2" />
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3" />
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4" />
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5" />
+            <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6" />
+        </div>
+
+        <!-- Hidden field for combined OTP -->
+        <input type="hidden" asp-for="OtpCode" id="otp-hidden" />
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="otp-submit">
+            <i class="bi bi-check-circle"></i> @L["VerifyCode"]
+        </button>
+    </form>
+
+    <div style="margin-top: var(--space-6);">
+        <p class="text-muted text-sm">@L["DidNotReceiveCode"]</p>
+        <form asp-action="ResendOtp" method="post" style="display: inline;">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="email" value="@Model.Email" />
+            <button type="submit" class="btn btn-ghost text-primary" id="otp-resend">
+                @L["ResendCode"]
+            </button>
+        </form>
+    </div>
+</div>

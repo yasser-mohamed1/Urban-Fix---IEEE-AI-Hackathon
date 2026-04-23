@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <!-- Brand -->
+  <data name="AppName" xml:space="preserve"><value>UrbanFix</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>Aswan Infrastructure</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Smart city infrastructure maintenance platform for Aswan, Egypt</value></data>
+  <!-- Navigation -->
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav_MyReports" xml:space="preserve"><value>My Reports</value></data>
+  <data name="Nav_SubmitReport" xml:space="preserve"><value>Submit Report</value></data>
+  <data name="Nav_TrackReport" xml:space="preserve"><value>Track Report</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Nav_MyAssignments" xml:space="preserve"><value>My Assignments</value></data>
+  <data name="Nav_ActiveTasks" xml:space="preserve"><value>Active Tasks</value></data>
+  <data name="Nav_UploadProof" xml:space="preserve"><value>Upload Proof</value></data>
+  <data name="Nav_DistrictReports" xml:space="preserve"><value>District Reports</value></data>
+  <data name="Nav_PendingApprovals" xml:space="preserve"><value>Pending Approvals</value></data>
+  <data name="Nav_AssignTechnicians" xml:space="preserve"><value>Assign Technicians</value></data>
+  <data name="Nav_Analytics" xml:space="preserve"><value>Analytics</value></data>
+  <data name="Nav_CityOverview" xml:space="preserve"><value>City Overview</value></data>
+  <data name="Nav_AllDistricts" xml:space="preserve"><value>All Districts</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_Main" xml:space="preserve"><value>Main</value></data>
+  <data name="Nav_Management" xml:space="preserve"><value>Management</value></data>
+  <!-- Auth -->
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>Phone Number</value></data>
+  <data name="NationalId" xml:space="preserve"><value>National ID</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="ForgotPassword" xml:space="preserve"><value>Forgot password?</value></data>
+  <data name="DontHaveAccount" xml:space="preserve"><value>Don't have an account?</value></data>
+  <data name="AlreadyHaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="SelectRole" xml:space="preserve"><value>Select Role</value></data>
+  <data name="SelectDistrict" xml:space="preserve"><value>Select District</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>Create Account</value></data>
+  <data name="LoginToAccount" xml:space="preserve"><value>Sign in to your account</value></data>
+  <data name="CreateYourAccount" xml:space="preserve"><value>Create your account</value></data>
+  <data name="VerifyEmail" xml:space="preserve"><value>Verify Your Email</value></data>
+  <data name="OtpSentTo" xml:space="preserve"><value>We sent a 6-digit code to</value></data>
+  <data name="VerifyCode" xml:space="preserve"><value>Verify Code</value></data>
+  <data name="ResendCode" xml:space="preserve"><value>Resend Code</value></data>
+  <data name="DidNotReceiveCode" xml:space="preserve"><value>Didn't receive the code?</value></data>
+  <!-- Dashboard -->
+  <data name="Welcome" xml:space="preserve"><value>Welcome</value></data>
+  <data name="TotalReports" xml:space="preserve"><value>Total Reports</value></data>
+  <data name="PendingReports" xml:space="preserve"><value>Pending</value></data>
+  <data name="InProgressReports" xml:space="preserve"><value>In Progress</value></data>
+  <data name="CompletedReports" xml:space="preserve"><value>Completed</value></data>
+  <data name="RecentActivity" xml:space="preserve"><value>Recent Activity</value></data>
+  <data name="NoReportsYet" xml:space="preserve"><value>No reports yet</value></data>
+  <data name="StartBySubmitting" xml:space="preserve"><value>Start by submitting your first infrastructure report</value></data>
+  <!-- Roles -->
+  <data name="Role_Citizen" xml:space="preserve"><value>Citizen</value></data>
+  <data name="Role_Technician" xml:space="preserve"><value>Technician</value></data>
+  <data name="Role_DistrictManager" xml:space="preserve"><value>District Manager</value></data>
+  <data name="Role_Governor" xml:space="preserve"><value>Governor</value></data>
+  <!-- Common -->
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="View" xml:space="preserve"><value>View</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Success" xml:space="preserve"><value>Success</value></data>
+  <!-- Landing -->
+  <data name="Landing_Hero_Title" xml:space="preserve"><value>Report. Track. Resolve.</value></data>
+  <data name="Landing_Hero_Subtitle" xml:space="preserve"><value>Empowering Aswan citizens to maintain and improve city infrastructure through smart, transparent reporting.</value></data>
+  <data name="Landing_CTA" xml:space="preserve"><value>Report an Issue</value></data>
+  <data name="Landing_CTA_Secondary" xml:space="preserve"><value>Learn More</value></data>
+  <data name="Landing_Feature1_Title" xml:space="preserve"><value>Easy Reporting</value></data>
+  <data name="Landing_Feature1_Desc" xml:space="preserve"><value>Submit infrastructure issues with photos and location in seconds</value></data>
+  <data name="Landing_Feature2_Title" xml:space="preserve"><value>Real-time Tracking</value></data>
+  <data name="Landing_Feature2_Desc" xml:space="preserve"><value>Track every step of your report from submission to resolution</value></data>
+  <data name="Landing_Feature3_Title" xml:space="preserve"><value>Transparent Process</value></data>
+  <data name="Landing_Feature3_Desc" xml:space="preserve"><value>Full visibility into how your city maintains its infrastructure</value></data>
+</root>

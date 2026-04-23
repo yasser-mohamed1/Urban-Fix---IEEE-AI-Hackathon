@@ -1,0 +1,124 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var isArabic = culture.TwoLetterISOLanguageName == "ar";
+    var userName = User.Identity?.Name ?? "";
+    var isInRole = new Func<string, bool>(role => User.IsInRole(role));
+}
+<aside class="sidebar" id="sidebar">
+    <!-- Brand -->
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+            <i class="bi bi-buildings"></i>
+        </div>
+        <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">@L["AppName"]</span>
+            <span class="sidebar-brand-subtitle">@L["AppSubtitle"]</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+        @if (isInRole("Citizen"))
+        {
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Main"]</span>
+                <a href="@Url.Action("Index", "Dashboard")" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-grid-1x2"></i> @L["Nav_Dashboard"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "MyReports" ? "active" : "")">
+                    <i class="bi bi-file-earmark-text"></i> @L["Nav_MyReports"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "SubmitReport" ? "active" : "")">
+                    <i class="bi bi-plus-circle"></i> @L["Nav_SubmitReport"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "TrackReport" ? "active" : "")">
+                    <i class="bi bi-geo-alt"></i> @L["Nav_TrackReport"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Notifications" ? "active" : "")">
+                    <i class="bi bi-bell"></i> @L["Nav_Notifications"]
+                </a>
+            </div>
+        }
+        @if (isInRole("Technician"))
+        {
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Main"]</span>
+                <a href="@Url.Action("Index", "Dashboard")" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-grid-1x2"></i> @L["Nav_Dashboard"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "MyAssignments" ? "active" : "")">
+                    <i class="bi bi-clipboard-check"></i> @L["Nav_MyAssignments"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "ActiveTasks" ? "active" : "")">
+                    <i class="bi bi-tools"></i> @L["Nav_ActiveTasks"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "UploadProof" ? "active" : "")">
+                    <i class="bi bi-camera"></i> @L["Nav_UploadProof"]
+                </a>
+                <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Notifications" ? "active" : "")">
+                    <i class="bi bi-bell"></i> @L["Nav_Notifications"]
+                </a>
+            </div>
+        }
+        @if (isInRole("DistrictManager"))
+        {
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Main"]</span>
+                <a href="@Url.Action("Index", "Dashboard")" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-grid-1x2"></i> @L["Nav_Dashboard"]
+                </a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-file-earmark-text"></i> @L["Nav_DistrictReports"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-check2-square"></i> @L["Nav_PendingApprovals"]</a>
+            </div>
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Management"]</span>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-person-gear"></i> @L["Nav_AssignTechnicians"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-graph-up"></i> @L["Nav_Analytics"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-bell"></i> @L["Nav_Notifications"]</a>
+            </div>
+        }
+        @if (isInRole("Governor"))
+        {
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Main"]</span>
+                <a href="@Url.Action("Index", "Dashboard")" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-grid-1x2"></i> @L["Nav_Dashboard"]
+                </a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-map"></i> @L["Nav_CityOverview"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-building"></i> @L["Nav_AllDistricts"]</a>
+            </div>
+            <div class="sidebar-nav-section">
+                <span class="sidebar-nav-label">@L["Nav_Management"]</span>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-graph-up"></i> @L["Nav_Analytics"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-file-earmark-text"></i> @L["Nav_Reports"]</a>
+                <a href="#" class="sidebar-nav-item"><i class="bi bi-gear"></i> @L["Nav_Settings"]</a>
+            </div>
+        }
+
+        <!-- Profile (all roles) -->
+        <div class="sidebar-nav-section">
+            <a href="#" class="sidebar-nav-item @(ViewData["ActiveNav"] as string == "Profile" ? "active" : "")">
+                <i class="bi bi-person-circle"></i> @L["Nav_Profile"]
+            </a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar">
+                @(userName.Length > 0 ? userName[0].ToString().ToUpper() : "U")
+            </div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-user-name">@(userName.Length > 0 ? userName : "User")</div>
+                <div class="sidebar-user-role">
+                    @if (isInRole("Governor")) { @L["Role_Governor"] }
+                    else if (isInRole("DistrictManager")) { @L["Role_DistrictManager"] }
+                    else if (isInRole("Technician")) { @L["Role_Technician"] }
+                    else { @L["Role_Citizen"] }
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>

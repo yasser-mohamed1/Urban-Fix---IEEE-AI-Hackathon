@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="AppName" xml:space="preserve"><value>أوربان فيكس</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>بنية أسوان التحتية</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>منصة ذكية لصيانة البنية التحتية لمدينة أسوان، مصر</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Nav_MyReports" xml:space="preserve"><value>بلاغاتي</value></data>
+  <data name="Nav_SubmitReport" xml:space="preserve"><value>تقديم بلاغ</value></data>
+  <data name="Nav_TrackReport" xml:space="preserve"><value>تتبع البلاغ</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>الإشعارات</value></data>
+  <data name="Nav_Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Nav_MyAssignments" xml:space="preserve"><value>مهامي</value></data>
+  <data name="Nav_ActiveTasks" xml:space="preserve"><value>المهام النشطة</value></data>
+  <data name="Nav_UploadProof" xml:space="preserve"><value>رفع إثبات</value></data>
+  <data name="Nav_DistrictReports" xml:space="preserve"><value>بلاغات المنطقة</value></data>
+  <data name="Nav_PendingApprovals" xml:space="preserve"><value>في انتظار الموافقة</value></data>
+  <data name="Nav_AssignTechnicians" xml:space="preserve"><value>تعيين الفنيين</value></data>
+  <data name="Nav_Analytics" xml:space="preserve"><value>التحليلات</value></data>
+  <data name="Nav_CityOverview" xml:space="preserve"><value>نظرة عامة على المدينة</value></data>
+  <data name="Nav_AllDistricts" xml:space="preserve"><value>جميع المناطق</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>البلاغات</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Nav_Main" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Nav_Management" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="NationalId" xml:space="preserve"><value>الرقم القومي</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>تذكرني</value></data>
+  <data name="ForgotPassword" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="DontHaveAccount" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+  <data name="AlreadyHaveAccount" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="SelectRole" xml:space="preserve"><value>اختر الدور</value></data>
+  <data name="SelectDistrict" xml:space="preserve"><value>اختر المنطقة</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="LoginToAccount" xml:space="preserve"><value>سجل دخولك إلى حسابك</value></data>
+  <data name="CreateYourAccount" xml:space="preserve"><value>أنشئ حسابك الجديد</value></data>
+  <data name="VerifyEmail" xml:space="preserve"><value>تحقق من بريدك الإلكتروني</value></data>
+  <data name="OtpSentTo" xml:space="preserve"><value>أرسلنا رمز مكون من 6 أرقام إلى</value></data>
+  <data name="VerifyCode" xml:space="preserve"><value>تحقق من الرمز</value></data>
+  <data name="ResendCode" xml:space="preserve"><value>إعادة إرسال الرمز</value></data>
+  <data name="DidNotReceiveCode" xml:space="preserve"><value>لم تستلم الرمز؟</value></data>
+  <data name="Welcome" xml:space="preserve"><value>مرحبًا</value></data>
+  <data name="TotalReports" xml:space="preserve"><value>إجمالي البلاغات</value></data>
+  <data name="PendingReports" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="InProgressReports" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="CompletedReports" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="RecentActivity" xml:space="preserve"><value>النشاط الأخير</value></data>
+  <data name="NoReportsYet" xml:space="preserve"><value>لا توجد بلاغات بعد</value></data>
+  <data name="StartBySubmitting" xml:space="preserve"><value>ابدأ بتقديم أول بلاغ عن البنية التحتية</value></data>
+  <data name="Role_Citizen" xml:space="preserve"><value>مواطن</value></data>
+  <data name="Role_Technician" xml:space="preserve"><value>فني</value></data>
+  <data name="Role_DistrictManager" xml:space="preserve"><value>مدير منطقة</value></data>
+  <data name="Role_Governor" xml:space="preserve"><value>المحافظ</value></data>
+  <data name="Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="View" xml:space="preserve"><value>عرض</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Loading" xml:space="preserve"><value>جاري التحميل...</value></data>
+  <data name="Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Success" xml:space="preserve"><value>تم بنجاح</value></data>
+  <data name="Landing_Hero_Title" xml:space="preserve"><value>بلّغ. تابع. حُل.</value></data>
+  <data name="Landing_Hero_Subtitle" xml:space="preserve"><value>تمكين مواطني أسوان من صيانة وتحسين البنية التحتية للمدينة من خلال إبلاغ ذكي وشفاف.</value></data>
+  <data name="Landing_CTA" xml:space="preserve"><value>أبلغ عن مشكلة</value></data>
+  <data name="Landing_CTA_Secondary" xml:space="preserve"><value>اعرف المزيد</value></data>
+  <data name="Landing_Feature1_Title" xml:space="preserve"><value>إبلاغ سهل</value></data>
+  <data name="Landing_Feature1_Desc" xml:space="preserve"><value>قدّم بلاغات البنية التحتية بالصور والموقع في ثوانٍ</value></data>
+  <data name="Landing_Feature2_Title" xml:space="preserve"><value>تتبع فوري</value></data>
+  <data name="Landing_Feature2_Desc" xml:space="preserve"><value>تابع كل خطوة في بلاغك من التقديم حتى الحل</value></data>
+  <data name="Landing_Feature3_Title" xml:space="preserve"><value>عملية شفافة</value></data>
+  <data name="Landing_Feature3_Desc" xml:space="preserve"><value>رؤية كاملة لكيفية صيانة مدينتك لبنيتها التحتية</value></data>
+</root>

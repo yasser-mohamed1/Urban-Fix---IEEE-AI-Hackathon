@@ -1,0 +1,59 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var userName = ViewData["UserName"] as string ?? "Governor";
+}
+
+<div class="page-header">
+    <h1 class="page-header-title">@L["Welcome"], @userName 🏛️</h1>
+    <p class="page-header-subtitle">Aswan city infrastructure overview</p>
+</div>
+
+<div class="grid grid-4 mb-6">
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);"><i class="bi bi-building"></i></div>
+        <div class="stat-card-value">@(ViewBag.Districts ?? 0)</div>
+        <div class="stat-card-label">Districts</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-secondary-lighter); color: var(--color-secondary);"><i class="bi bi-file-earmark-text"></i></div>
+        <div class="stat-card-value">@(ViewBag.TotalReports ?? 0)</div>
+        <div class="stat-card-label">@L["TotalReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-accent-lighter); color: var(--color-accent);"><i class="bi bi-people"></i></div>
+        <div class="stat-card-value">@(ViewBag.Citizens ?? 0)</div>
+        <div class="stat-card-label">Citizens</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="stat-card-value">@(ViewBag.ResolutionRate ?? 0)%</div>
+        <div class="stat-card-label">Resolution Rate</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">District Performance</h2>
+        </div>
+        <div class="card-body">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-bar-chart"></i></div>
+                <h3 class="empty-state-title">Analytics coming soon</h3>
+                <p class="empty-state-text">District performance charts will be displayed here.</p>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">City Map</h2>
+        </div>
+        <div class="card-body">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-map"></i></div>
+                <h3 class="empty-state-title">Map view coming soon</h3>
+                <p class="empty-state-text">Interactive map of Aswan with report markers.</p>
+            </div>
+        </div>
+    </div>
+</div>

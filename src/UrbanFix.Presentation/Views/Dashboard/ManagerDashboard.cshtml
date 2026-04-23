@@ -1,0 +1,60 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var userName = ViewData["UserName"] as string ?? "Manager";
+}
+
+<div class="page-header">
+    <h1 class="page-header-title">@L["Welcome"], @userName 📋</h1>
+    <p class="page-header-subtitle">District management overview</p>
+</div>
+
+<div class="grid grid-4 mb-6">
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);"><i class="bi bi-file-earmark-text"></i></div>
+        <div class="stat-card-value">@(ViewBag.TotalReports ?? 0)</div>
+        <div class="stat-card-label">@L["TotalReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-accent-lighter); color: var(--color-accent);"><i class="bi bi-hourglass-split"></i></div>
+        <div class="stat-card-value">@(ViewBag.PendingApprovals ?? 0)</div>
+        <div class="stat-card-label">Pending Approvals</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-secondary-lighter); color: var(--color-secondary);"><i class="bi bi-people"></i></div>
+        <div class="stat-card-value">@(ViewBag.Technicians ?? 0)</div>
+        <div class="stat-card-label">Technicians</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="bi bi-check-circle"></i></div>
+        <div class="stat-card-value">@(ViewBag.CompletedReports ?? 0)</div>
+        <div class="stat-card-label">@L["CompletedReports"]</div>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">@L["Nav_PendingApprovals"]</h2>
+            <span class="badge badge-warning">@(ViewBag.PendingApprovals ?? 0) pending</span>
+        </div>
+        <div class="card-body">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-check2-square"></i></div>
+                <h3 class="empty-state-title">All caught up!</h3>
+                <p class="empty-state-text">No reports pending your approval.</p>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">@L["RecentActivity"]</h2>
+        </div>
+        <div class="card-body">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-activity"></i></div>
+                <h3 class="empty-state-title">No activity yet</h3>
+                <p class="empty-state-text">District activity will appear here.</p>
+            </div>
+        </div>
+    </div>
+</div>

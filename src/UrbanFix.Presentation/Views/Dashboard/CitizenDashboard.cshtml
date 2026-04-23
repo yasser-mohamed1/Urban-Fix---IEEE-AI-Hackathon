@@ -1,0 +1,79 @@
+@inject IStringLocalizer<SharedResource> L
+@{
+    var userName = ViewData["UserName"] as string ?? "Citizen";
+}
+
+<div class="page-header">
+    <h1 class="page-header-title">@L["Welcome"], @userName 👋</h1>
+    <p class="page-header-subtitle">@L["AppDescription"]</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid grid-4 mb-6">
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-primary-lighter); color: var(--color-primary);">
+            <i class="bi bi-file-earmark-text"></i>
+        </div>
+        <div class="stat-card-value">@(ViewBag.TotalReports ?? 0)</div>
+        <div class="stat-card-label">@L["TotalReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-warning-light); color: var(--color-warning);">
+            <i class="bi bi-clock-history"></i>
+        </div>
+        <div class="stat-card-value">@(ViewBag.PendingReports ?? 0)</div>
+        <div class="stat-card-label">@L["PendingReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-info-light); color: var(--color-info);">
+            <i class="bi bi-gear"></i>
+        </div>
+        <div class="stat-card-value">@(ViewBag.InProgressReports ?? 0)</div>
+        <div class="stat-card-label">@L["InProgressReports"]</div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-card-icon" style="background: var(--color-success-light); color: var(--color-success);">
+            <i class="bi bi-check-circle"></i>
+        </div>
+        <div class="stat-card-value">@(ViewBag.CompletedReports ?? 0)</div>
+        <div class="stat-card-label">@L["CompletedReports"]</div>
+    </div>
+</div>
+
+<!-- Quick Actions + Recent Activity -->
+<div class="grid grid-2">
+    <!-- Quick Actions -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+        </div>
+        <div class="card-body flex flex-col gap-3">
+            <a href="#" class="btn btn-primary btn-block" style="justify-content: flex-start;">
+                <i class="bi bi-plus-circle"></i> @L["Nav_SubmitReport"]
+            </a>
+            <a href="#" class="btn btn-outline btn-block" style="justify-content: flex-start;">
+                <i class="bi bi-file-earmark-text"></i> @L["Nav_MyReports"]
+            </a>
+            <a href="#" class="btn btn-outline btn-block" style="justify-content: flex-start;">
+                <i class="bi bi-geo-alt"></i> @L["Nav_TrackReport"]
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">@L["RecentActivity"]</h2>
+        </div>
+        <div class="card-body">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-inbox"></i></div>
+                <h3 class="empty-state-title">@L["NoReportsYet"]</h3>
+                <p class="empty-state-text">@L["StartBySubmitting"]</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> @L["Nav_SubmitReport"]
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

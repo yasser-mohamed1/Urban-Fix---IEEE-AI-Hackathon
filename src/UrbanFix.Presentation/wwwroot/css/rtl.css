@@ -1,0 +1,5 @@
+/* RTL-specific overrides */
+html[dir="rtl"] .sidebar-nav-item { flex-direction: row; }
+html[dir="rtl"] select.form-control { background-position: left 12px center; padding-right: var(--space-4); padding-left: 40px; }
+html[dir="rtl"] .toast-container { right: auto; left: var(--space-6); }
+html[dir="rtl"] .data-table thead th { text-align: right; }
