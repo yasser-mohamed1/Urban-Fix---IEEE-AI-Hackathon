@@ -33,7 +33,7 @@ public class AuthService : IAuthService
         if (existingUser is not null)
             return AuthResultDto.Failure("An account with this email already exists.");
 
-        // Validate role - only allow self-registration for Citizen and Technician
+        // Validate role — only allow self-registration for Citizen and Technician
         var allowedRoles = new[] { UserRole.Citizen, UserRole.Technician };
         if (!allowedRoles.Contains(dto.Role))
             return AuthResultDto.Failure("Invalid role selected. Only Citizen and Technician can self-register.");
@@ -44,7 +44,7 @@ public class AuthService : IAuthService
             Email = dto.Email,
             FullName = dto.FullName,
             PhoneNumber = dto.PhoneNumber,
-            NationalId = dto.NationalId,
+            NationalId = string.IsNullOrWhiteSpace(dto.NationalId) ? null : dto.NationalId,
             DistrictId = dto.DistrictId,
             IsEmailVerified = false,
             CreatedAt = DateTime.UtcNow
@@ -72,9 +72,8 @@ public class AuthService : IAuthService
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to send OTP to {Email}", dto.Email);
-            _logger.LogWarning("DEMO MODE: OTP for {Email} is {OtpCode}", dto.Email, otpCode);
-            // Don't fail registration if email fails — user can resend
+            _logger.LogError(ex, "Failed to send OTP email to {Email}", dto.Email);
+            // Don't fail registration if email send fails — user can resend
         }
 
         return AuthResultDto.OtpRequired(dto.Email, "Registration successful. Please verify your email with the OTP sent.");
@@ -100,11 +99,11 @@ public class AuthService : IAuthService
             try
             {
                 await _emailService.SendOtpAsync(dto.Email, otpCode, cancellationToken);
+                _logger.LogInformation("OTP resent to {Email} for pending verification", dto.Email);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to resend OTP to {Email}", dto.Email);
-                _logger.LogWarning("DEMO MODE: OTP for {Email} is {OtpCode}", dto.Email, otpCode);
+                _logger.LogError(ex, "Failed to resend OTP email to {Email}", dto.Email);
             }
 
             return AuthResultDto.OtpRequired(dto.Email, "Please verify your email first. A new OTP has been sent.");
@@ -123,7 +122,7 @@ public class AuthService : IAuthService
         await _userManager.UpdateAsync(user);
 
         var roles = await _userManager.GetRolesAsync(user);
-        var primaryRole = roles.FirstOrDefault() ?? "Citizen";
+        var primaryRole = roles.FirstOrDefault() ?? UserRole.Citizen;
 
         _logger.LogInformation("User {Email} logged in with role {Role}", dto.Email, primaryRole);
 
@@ -135,6 +134,14 @@ public class AuthService : IAuthService
         var user = await _userManager.FindByEmailAsync(dto.Email);
         if (user is null)
             return AuthResultDto.Failure("User not found.");
+
+        if (user.IsEmailVerified)
+        {
+            // Already verified — just sign them in if password check passed elsewhere
+            await _signInManager.SignInAsync(user, isPersistent: false);
+            var existingRoles = await _userManager.GetRolesAsync(user);
+            return AuthResultDto.Success("Email already verified.", dto.Email, user.Id, existingRoles.FirstOrDefault() ?? UserRole.Citizen);
+        }
 
         if (user.OtpCode != dto.OtpCode)
             return AuthResultDto.Failure("Invalid OTP code.");
@@ -148,11 +155,10 @@ public class AuthService : IAuthService
         user.OtpExpiresAt = null;
         await _userManager.UpdateAsync(user);
 
-        // Sign in the user
         await _signInManager.SignInAsync(user, isPersistent: false);
 
         var roles = await _userManager.GetRolesAsync(user);
-        var primaryRole = roles.FirstOrDefault() ?? "Citizen";
+        var primaryRole = roles.FirstOrDefault() ?? UserRole.Citizen;
 
         _logger.LogInformation("User {Email} verified OTP and logged in", dto.Email);
 
@@ -163,10 +169,11 @@ public class AuthService : IAuthService
     {
         var user = await _userManager.FindByEmailAsync(email);
         if (user is null)
-            return AuthResultDto.Failure("User not found.");
+            // Return generic message to prevent email enumeration
+            return AuthResultDto.OtpRequired(email, "If an account exists, a new OTP has been sent to your email.");
 
         if (user.IsEmailVerified)
-            return AuthResultDto.Failure("Email is already verified.");
+            return AuthResultDto.Failure("Email is already verified. Please log in.");
 
         var otpCode = GenerateOtp();
         user.OtpCode = otpCode;
@@ -176,12 +183,12 @@ public class AuthService : IAuthService
         try
         {
             await _emailService.SendOtpAsync(email, otpCode, cancellationToken);
+            _logger.LogInformation("OTP resent to {Email}", email);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Failed to resend OTP to {Email}", email);
-            _logger.LogWarning("DEMO MODE: OTP for {Email} is {OtpCode}", email, otpCode);
-            return AuthResultDto.Failure("Failed to send OTP. Please try again.");
+            _logger.LogError(ex, "Failed to send OTP email to {Email}", email);
+            return AuthResultDto.Failure("Failed to send OTP. Please check your email address and try again.");
         }
 
         return AuthResultDto.OtpRequired(email, "A new OTP has been sent to your email.");
